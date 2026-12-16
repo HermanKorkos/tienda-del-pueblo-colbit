@@ -1,0 +1,108 @@
+Hibernate: select count(p1_0.id) from productos p1_0
+
+--- 1. READ, todos los productos ---
+Hibernate: select p1_0.id,p1_0.categoria_id,c1_0.id,c1_0.nombre,p1_0.nombre,p1_0.precio,p1_0.referencia,p1_0.stock from productos p1_0 join categorias c1_0 on c1_0.id=p1_0.categoria_id order by p1_0.id
+1 | PROD-001 | Teclado mecánico | 59.90 euros | stock 12 | Periféricos
+2 | PROD-002 | Ratón gaming inalámbrico | 44.95 euros | stock 25 | Periféricos
+3 | PROD-003 | Portátil UltraBook 14 | 899.00 euros | stock 5 | Ordenadores
+4 | PROD-004 | Portátil Gaming 16 | 1299.00 euros | stock 3 | Ordenadores
+5 | PROD-005 | Monitor curvo 34 | 449.90 euros | stock 7 | Monitores
+6 | PROD-006 | Monitor 27 4K | 329.00 euros | stock 10 | Monitores
+7 | PROD-007 | Tablet 11 | 549.00 euros | stock 8 | Ordenadores
+8 | PROD-008 | Auriculares de diadema | 129.90 euros | stock 15 | Audio
+9 | PROD-009 | Auriculares true wireless | 79.90 euros | stock 30 | Audio
+10 | PROD-010 | Mando inalámbrico | 64.90 euros | stock 18 | Periféricos
+11 | PROD-011 | Webcam Full HD | 39.90 euros | stock 0 | Periféricos
+12 | PROD-012 | Sobremesa Ryzen 7 | 999.00 euros | stock 4 | Ordenadores
+Hibernate: select p1_0.id,p1_0.categoria_id,c1_0.id,c1_0.nombre,p1_0.nombre,p1_0.precio,p1_0.referencia,p1_0.stock from productos p1_0 join categorias c1_0 on c1_0.id=p1_0.categoria_id order by p1_0.id
+=> CORRECTO
+
+--- 2. CREATE, dos productos de prueba ---
+Hibernate: select p1_0.id,p1_0.categoria_id,c1_0.id,c1_0.nombre,p1_0.nombre,p1_0.precio,p1_0.referencia,p1_0.stock from productos p1_0 join categorias c1_0 on c1_0.id=p1_0.categoria_id where p1_0.referencia=?
+Hibernate: select c1_0.id,c1_0.nombre,p1_0.categoria_id,p1_0.id,p1_0.nombre,p1_0.precio,p1_0.referencia,p1_0.stock from categorias c1_0 left join productos p1_0 on c1_0.id=p1_0.categoria_id where c1_0.nombre=?
+Hibernate: insert into productos (categoria_id,nombre,precio,referencia,stock) values (?,?,?,?,?)
+Hibernate: select p1_0.id,p1_0.categoria_id,c1_0.id,c1_0.nombre,p1_0.nombre,p1_0.precio,p1_0.referencia,p1_0.stock from productos p1_0 join categorias c1_0 on c1_0.id=p1_0.categoria_id where p1_0.referencia=?
+Hibernate: select c1_0.id,c1_0.nombre,p1_0.categoria_id,p1_0.id,p1_0.nombre,p1_0.precio,p1_0.referencia,p1_0.stock from categorias c1_0 left join productos p1_0 on c1_0.id=p1_0.categoria_id where c1_0.nombre=?
+Hibernate: insert into productos (categoria_id,nombre,precio,referencia,stock) values (?,?,?,?,?)
+Hibernate: select p1_0.id,p1_0.categoria_id,c1_0.id,c1_0.nombre,p1_0.nombre,p1_0.precio,p1_0.referencia,p1_0.stock from productos p1_0 join categorias c1_0 on c1_0.id=p1_0.categoria_id where p1_0.id=?
+15 | TEST-001 | Teclado de prueba | 20.00 euros | stock 10 | Periféricos
+Hibernate: select p1_0.id,p1_0.categoria_id,c1_0.id,c1_0.nombre,p1_0.nombre,p1_0.precio,p1_0.referencia,p1_0.stock from productos p1_0 join categorias c1_0 on c1_0.id=p1_0.categoria_id where p1_0.id=?
+16 | TEST-002 | Raton de prueba | 10.00 euros | stock 1 | Periféricos
+Hibernate: select count(p1_0.id) from productos p1_0
+=> CORRECTO
+
+--- 3. UPDATE, cambiar el precio a 25 ---
+Hibernate: select p1_0.id,p1_0.categoria_id,c1_0.id,c1_0.nombre,p1_0.nombre,p1_0.precio,p1_0.referencia,p1_0.stock from productos p1_0 join categorias c1_0 on c1_0.id=p1_0.categoria_id where p1_0.id=?
+Hibernate: select p1_0.id,p1_0.categoria_id,c1_0.id,c1_0.nombre,p1_0.nombre,p1_0.precio,p1_0.referencia,p1_0.stock from productos p1_0 join categorias c1_0 on c1_0.id=p1_0.categoria_id where p1_0.id=?
+Hibernate: update productos set categoria_id=?,nombre=?,precio=?,referencia=?,stock=? where id=?
+Hibernate: select p1_0.id,p1_0.categoria_id,c1_0.id,c1_0.nombre,p1_0.nombre,p1_0.precio,p1_0.referencia,p1_0.stock from productos p1_0 join categorias c1_0 on c1_0.id=p1_0.categoria_id where p1_0.id=?
+15 | TEST-001 | Teclado de prueba | 25.00 euros | stock 10 | Periféricos
+Hibernate: select p1_0.id,p1_0.categoria_id,c1_0.id,c1_0.nombre,p1_0.nombre,p1_0.precio,p1_0.referencia,p1_0.stock from productos p1_0 join categorias c1_0 on c1_0.id=p1_0.categoria_id where p1_0.id=?
+=> CORRECTO
+
+--- 4. Busqueda por nombre, de prueba ---
+Hibernate: select p1_0.id,p1_0.categoria_id,c1_0.id,c1_0.nombre,p1_0.nombre,p1_0.precio,p1_0.referencia,p1_0.stock from productos p1_0 join categorias c1_0 on c1_0.id=p1_0.categoria_id where p1_0.nombre like ? escape ''
+=> CORRECTO
+
+--- 5. Relacion, productos de Audio y cambio de categoria ---
+Hibernate: select c1_0.id,c1_0.nombre,p1_0.categoria_id,p1_0.id,p1_0.nombre,p1_0.precio,p1_0.referencia,p1_0.stock from categorias c1_0 left join productos p1_0 on c1_0.id=p1_0.categoria_id where c1_0.nombre=?
+8 | PROD-008 | Auriculares de diadema | 129.90 euros | stock 15 | Audio
+9 | PROD-009 | Auriculares true wireless | 79.90 euros | stock 30 | Audio
+Hibernate: select p1_0.id,p1_0.categoria_id,c1_0.id,c1_0.nombre,p1_0.nombre,p1_0.precio,p1_0.referencia,p1_0.stock from productos p1_0 join categorias c1_0 on c1_0.id=p1_0.categoria_id where p1_0.id=?
+Hibernate: select c1_0.id,c1_0.nombre,p1_0.categoria_id,p1_0.id,p1_0.nombre,p1_0.precio,p1_0.referencia,p1_0.stock from categorias c1_0 left join productos p1_0 on c1_0.id=p1_0.categoria_id where c1_0.nombre=?
+Hibernate: select p1_0.id,p1_0.categoria_id,c1_0.id,c1_0.nombre,p1_0.nombre,p1_0.precio,p1_0.referencia,p1_0.stock from productos p1_0 join categorias c1_0 on c1_0.id=p1_0.categoria_id where p1_0.id=?
+Hibernate: select c1_0.id,c1_0.nombre from categorias c1_0 where c1_0.id=?
+Hibernate: update productos set categoria_id=?,nombre=?,precio=?,referencia=?,stock=? where id=?
+Hibernate: select p1_0.id,p1_0.categoria_id,c1_0.id,c1_0.nombre,p1_0.nombre,p1_0.precio,p1_0.referencia,p1_0.stock from productos p1_0 join categorias c1_0 on c1_0.id=p1_0.categoria_id where p1_0.id=?
+=> CORRECTO
+
+--- 6. Transaccion correcta, 2 teclados y 1 raton ---
+Hibernate: select p1_0.id,p1_0.categoria_id,c1_0.id,c1_0.nombre,p1_0.nombre,p1_0.precio,p1_0.referencia,p1_0.stock from productos p1_0 join categorias c1_0 on c1_0.id=p1_0.categoria_id where p1_0.id=? for update of p1_0
+Hibernate: update productos set categoria_id=?,nombre=?,precio=?,referencia=?,stock=? where id=?
+Hibernate: select p1_0.id,p1_0.categoria_id,c1_0.id,c1_0.nombre,p1_0.nombre,p1_0.precio,p1_0.referencia,p1_0.stock from productos p1_0 join categorias c1_0 on c1_0.id=p1_0.categoria_id where p1_0.id=? for update of p1_0
+Hibernate: update productos set categoria_id=?,nombre=?,precio=?,referencia=?,stock=? where id=?
+Hibernate: select p1_0.id,p1_0.categoria_id,c1_0.id,c1_0.nombre,p1_0.nombre,p1_0.precio,p1_0.referencia,p1_0.stock from productos p1_0 join categorias c1_0 on c1_0.id=p1_0.categoria_id where p1_0.id=?
+15 | TEST-001 | Teclado de prueba | 25.00 euros | stock 8 | Periféricos
+Hibernate: select p1_0.id,p1_0.categoria_id,c1_0.id,c1_0.nombre,p1_0.nombre,p1_0.precio,p1_0.referencia,p1_0.stock from productos p1_0 join categorias c1_0 on c1_0.id=p1_0.categoria_id where p1_0.id=?
+16 | TEST-002 | Raton de prueba | 10.00 euros | stock 0 | Audio
+Hibernate: select p1_0.id,p1_0.categoria_id,c1_0.id,c1_0.nombre,p1_0.nombre,p1_0.precio,p1_0.referencia,p1_0.stock from productos p1_0 join categorias c1_0 on c1_0.id=p1_0.categoria_id where p1_0.id=?
+Hibernate: select p1_0.id,p1_0.categoria_id,c1_0.id,c1_0.nombre,p1_0.nombre,p1_0.precio,p1_0.referencia,p1_0.stock from productos p1_0 join categorias c1_0 on c1_0.id=p1_0.categoria_id where p1_0.id=?
+=> CORRECTO
+
+--- 7. Transaccion fallida, 3 teclados y 1 raton que ya no queda ---
+Hibernate: select p1_0.id,p1_0.categoria_id,c1_0.id,c1_0.nombre,p1_0.nombre,p1_0.precio,p1_0.referencia,p1_0.stock from productos p1_0 join categorias c1_0 on c1_0.id=p1_0.categoria_id where p1_0.id=?
+ANTES   15 | TEST-001 | Teclado de prueba | 25.00 euros | stock 8 | Periféricos
+Hibernate: select p1_0.id,p1_0.categoria_id,c1_0.id,c1_0.nombre,p1_0.nombre,p1_0.precio,p1_0.referencia,p1_0.stock from productos p1_0 join categorias c1_0 on c1_0.id=p1_0.categoria_id where p1_0.id=? for update of p1_0
+Hibernate: update productos set categoria_id=?,nombre=?,precio=?,referencia=?,stock=? where id=?
+Hibernate: select p1_0.id,p1_0.categoria_id,c1_0.id,c1_0.nombre,p1_0.nombre,p1_0.precio,p1_0.referencia,p1_0.stock from productos p1_0 join categorias c1_0 on c1_0.id=p1_0.categoria_id where p1_0.id=? for update of p1_0
+Error controlado. No hay stock de Raton de prueba. Quedan 0
+=> CORRECTO
+Hibernate: select p1_0.id,p1_0.categoria_id,c1_0.id,c1_0.nombre,p1_0.nombre,p1_0.precio,p1_0.referencia,p1_0.stock from productos p1_0 join categorias c1_0 on c1_0.id=p1_0.categoria_id where p1_0.id=?
+DESPUES 15 | TEST-001 | Teclado de prueba | 25.00 euros | stock 8 | Periféricos
+Hibernate: select p1_0.id,p1_0.categoria_id,c1_0.id,c1_0.nombre,p1_0.nombre,p1_0.precio,p1_0.referencia,p1_0.stock from productos p1_0 join categorias c1_0 on c1_0.id=p1_0.categoria_id where p1_0.id=?
+=> CORRECTO
+
+--- 8. Reglas de negocio, todo esto tiene que dar error ---
+Hibernate: select p1_0.id,p1_0.categoria_id,c1_0.id,c1_0.nombre,p1_0.nombre,p1_0.precio,p1_0.referencia,p1_0.stock from productos p1_0 join categorias c1_0 on c1_0.id=p1_0.categoria_id where p1_0.referencia=?
+Error controlado. Ya existe la referencia TEST-001
+=> CORRECTO
+Error controlado. El precio tiene que ser mayor que 0
+=> CORRECTO
+Hibernate: select p1_0.id,p1_0.categoria_id,c1_0.id,c1_0.nombre,p1_0.nombre,p1_0.precio,p1_0.referencia,p1_0.stock from productos p1_0 join categorias c1_0 on c1_0.id=p1_0.categoria_id where p1_0.referencia=?
+Hibernate: select c1_0.id,c1_0.nombre,p1_0.categoria_id,p1_0.id,p1_0.nombre,p1_0.precio,p1_0.referencia,p1_0.stock from categorias c1_0 left join productos p1_0 on c1_0.id=p1_0.categoria_id where c1_0.nombre=?
+Error controlado. No existe la categoria Juguetes
+=> CORRECTO
+Hibernate: select p1_0.id,p1_0.categoria_id,c1_0.id,c1_0.nombre,p1_0.nombre,p1_0.precio,p1_0.referencia,p1_0.stock from productos p1_0 join categorias c1_0 on c1_0.id=p1_0.categoria_id where p1_0.id=?
+Error controlado. No existe el producto 99999
+=> CORRECTO
+Hibernate: select p1_0.id,p1_0.categoria_id,c1_0.id,c1_0.nombre,p1_0.nombre,p1_0.precio,p1_0.referencia,p1_0.stock from productos p1_0 join categorias c1_0 on c1_0.id=p1_0.categoria_id where p1_0.id=?
+Error controlado. No existe el producto 99999
+=> CORRECTO
+
+--- 9. DELETE, borrar los productos de prueba ---
+Hibernate: select p1_0.id,p1_0.categoria_id,c1_0.id,c1_0.nombre,p1_0.nombre,p1_0.precio,p1_0.referencia,p1_0.stock from productos p1_0 join categorias c1_0 on c1_0.id=p1_0.categoria_id where p1_0.id=?
+Hibernate: delete from productos where id=?
+Hibernate: select p1_0.id,p1_0.categoria_id,c1_0.id,c1_0.nombre,p1_0.nombre,p1_0.precio,p1_0.referencia,p1_0.stock from productos p1_0 join categorias c1_0 on c1_0.id=p1_0.categoria_id where p1_0.id=?
+Hibernate: delete from productos where id=?
+Hibernate: select count(p1_0.id) from productos p1_0
+=> CORRECTO

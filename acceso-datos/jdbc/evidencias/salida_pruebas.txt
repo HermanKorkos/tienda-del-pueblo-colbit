@@ -1,0 +1,54 @@
+--- 1. Conexion ---
+Conectado a la base de datos pcbox
+Servidor MySQL 8.0.44
+
+--- 2. Todos los productos ---
+1 | PROD-001 | Teclado mecánico | 59.90 euros | stock 12
+2 | PROD-002 | Ratón gaming inalámbrico | 44.95 euros | stock 25
+3 | PROD-003 | Portátil UltraBook 14 | 899.00 euros | stock 5
+4 | PROD-004 | Portátil Gaming 16 | 1299.00 euros | stock 3
+5 | PROD-005 | Monitor curvo 34 | 449.90 euros | stock 7
+6 | PROD-006 | Monitor 27 4K | 329.00 euros | stock 10
+7 | PROD-007 | Tablet 11 | 549.00 euros | stock 8
+8 | PROD-008 | Auriculares de diadema | 129.90 euros | stock 15
+9 | PROD-009 | Auriculares true wireless | 79.90 euros | stock 30
+10 | PROD-010 | Mando inalámbrico | 64.90 euros | stock 18
+11 | PROD-011 | Webcam Full HD | 39.90 euros | stock 0
+12 | PROD-012 | Sobremesa Ryzen 7 | 999.00 euros | stock 4
+=> CORRECTO
+
+--- 3. Producto con id 5 ---
+5 | PROD-005 | Monitor curvo 34 | 449.90 euros | stock 7
+=> CORRECTO
+
+--- 4. Nombre que contiene portatil ---
+4 | PROD-004 | Portátil Gaming 16 | 1299.00 euros | stock 3
+3 | PROD-003 | Portátil UltraBook 14 | 899.00 euros | stock 5
+=> CORRECTO
+
+--- 5. Productos con su categoria (JOIN) ---
+Audio | Auriculares de diadema | 129.90 euros
+Audio | Auriculares true wireless | 79.90 euros
+Monitores | Monitor 27 4K | 329.00 euros
+Monitores | Monitor curvo 34 | 449.90 euros
+Ordenadores | Portátil Gaming 16 | 1299.00 euros
+Ordenadores | Portátil UltraBook 14 | 899.00 euros
+Ordenadores | Sobremesa Ryzen 7 | 999.00 euros
+Ordenadores | Tablet 11 | 549.00 euros
+Periféricos | Mando inalámbrico | 64.90 euros
+Periféricos | Ratón gaming inalámbrico | 44.95 euros
+Periféricos | Teclado mecánico | 59.90 euros
+Periféricos | Webcam Full HD | 39.90 euros
+=> CORRECTO
+
+--- 6. Busqueda sin resultados (id 999) ---
+No hay resultados
+=> CORRECTO
+
+--- 7. Intento de inyeccion SQL ---
+No hay resultados
+=> CORRECTO
+
+--- 8. Error de conexion (puerto que no existe) ---
+Error controlado. No se ha podido conectar (SQLState 08S01)
+=> CORRECTO

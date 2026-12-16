@@ -1,0 +1,47 @@
+# Compilación Java / Maven / Gradle
+target/
+build/
+out/
+bin/
+.gradle/
+*.class
+*.jar
+*.apk
+*.aab
+
+# Visual Studio
+obj/
+.vs/
+*.user
+
+# Android Studio
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+
+# IDE (configuración personal)
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+nbproject/private/
+
+# Odoo / Python
+__pycache__/
+*.pyc
+filestore/
+*.dump
+
+# Secretos y configuración real del servidor
+config.properties
+.env
+*.keystore
+*.jks
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store
